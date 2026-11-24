@@ -419,6 +419,12 @@ h2 { font-family: var(--title); font-weight: 400; font-size: clamp(32px, 3.8vw, 
 .shots-phone { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s5); margin: var(--s7) auto 0; max-width: 1000px; }
 .shots-phone img { border-radius: 18px; border: 1px solid var(--rule); box-shadow: var(--window-shadow); }
 .shots-phone figcaption { margin-top: var(--s3); font-size: 13px; color: var(--ink-2); text-align: center; }
+/* Each picture comes in light and dark, shown under the same conditions as --L and --D. A lazy image that is not
+   displayed is never fetched, so only the shown one downloads. */
+.shot-dark { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .shot-light { display: none; } :root:not([data-theme="light"]) .shot-dark { display: block; } }
+:root[data-theme="dark"] .shot-light { display: none; }
+:root[data-theme="dark"] .shot-dark { display: block; }
 .mobile .credit { margin-top: var(--s5); text-align: center; max-width: none; }
 
 .file-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s6); }
