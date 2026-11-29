@@ -217,7 +217,7 @@ h1 { font-family: var(--title); font-weight: 400; font-size: clamp(44px, 6.4vw, 
   .window:not(.focus) .m-prop > dd { width: 100%; }
   .window:not(.focus) .m-prop:last-child > dd { font-size: 13px; line-height: 1.2; color: color-mix(in srgb, var(--ink) 78%, transparent); }
   .window:not(.focus) .m-margin { left: calc(var(--x) + 480px + 48px - 8px); right: auto; width: 276px; }
-  .window:not(.focus) .m-card.wide { display: block; }
+  .window:not(.focus) .m-card.wide { display: block; -webkit-mask-image: linear-gradient(transparent var(--cut, -24px), #000 calc(var(--cut, -24px) + 24px)); mask-image: linear-gradient(transparent var(--cut, -24px), #000 calc(var(--cut, -24px) + 24px)); }
 }
 .m-title { font: 36px/1.12 var(--title); font-variant-numeric: lining-nums; margin: 0 0 16px; overflow-wrap: anywhere; }
 .m-details-cv { position: absolute; left: -19px; width: 20px; height: 24px; display: grid; place-items: center; color: var(--ink-2); }

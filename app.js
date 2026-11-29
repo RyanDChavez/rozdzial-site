@@ -455,14 +455,17 @@
     }
   }
 
-  // The wide layout's card (the app's CommentMargin keep-out, #115): at its line, but never over the part of the details in
-  // view (12 points under them and the cards' 8); once its line scrolls above what is in view it is not drawn.
+  // The wide layout's card (the app's CommentMargin keep-out, #115): at its line, but never over the details, which stay pinned
+  // (12 points under them and the cards' 8). It scrolls with its text like any card, fading out at that edge (--cut) as the
+  // prose fades at the editor's.
   function placeCard() {
     const { card, anchor, editor, details } = sceneParts;
     if (!card || !card.isConnected) return;
-    const top = editor.scrollTop;
-    card.style.top = `${Math.max(anchor, top + 24 + details.offsetHeight + 12 + 8)}px`;
-    card.hidden = anchor < top;
+    const keep = details.offsetHeight + 44, top = Math.max(anchor, keep);
+    const cut = editor.scrollTop + keep - top - 24;
+    card.style.top = `${top}px`;
+    card.style.setProperty('--cut', `${cut}px`);
+    card.hidden = cut >= card.offsetHeight;
   }
 
   function selectComment(on, reveal) {
