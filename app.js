@@ -75,7 +75,7 @@
 })();
 
 // The interactive preview: a drawing of the Mac app's window (Rozdzial/ in the app's repository) showing its sample novel
-// (window.SAMPLE) or its sample play (window.SAMPLE_PLAY): the sidebar, a scene, the Board, and the Manuscript or the Script.
+// (window.SAMPLE) or its sample play (window.SAMPLE_PLAY): the sidebar, a scene, the Scenes page, and the Manuscript or the Script.
 (() => {
   // The page opens on the novel's first scene: index.html holds the window as this script first draws it (tools/prerender.js),
   // and sample.js holds only the outline and that scene's text. Every other scene's text, the play and its page layout are
@@ -259,7 +259,7 @@
     const rows = [];
     const dest = (title, ic, view) => h('button.m-row.m-dest' + (state.view === view ? '.on' : ''), { type: 'button', 'aria-current': state.view === view ? 'page' : null, onclick: () => { setView(view); closeOverlay(); } },
       h('span.m-sp'), h('span.m-icon', icon(ic)), h('span.m-t', title));
-    rows.push(dest('Board', 'board', 'board'), dest(w.manuscript, 'book', 'book'));
+    rows.push(dest('Scenes', 'board', 'board'), dest(w.manuscript, 'book', 'book'));
     rows.push(h('div.m-row.m-dest', chevron(state.storyOpen, 'Story', () => { state.storyOpen = !state.storyOpen; renderSidebar(); }), h('span.m-icon', icon('stack')), h('span.m-t', 'Story')));
     if (state.storyOpen) {
       const groups = [['characters', 'Characters', 'person', s.characters.map((c) => [c.name, c.color])],
@@ -387,7 +387,7 @@
     const comment = scene.comments[0];
     const page = h('div.m-scene' + (state.versions ? '.with-panel' : '') + (comment ? '.has-comment' : ''));
     const crumb = h('div.m-crumb', { role: 'navigation', 'aria-label': 'Breadcrumb' },
-      h('button', { type: 'button', onclick: () => setView('board') }, 'Board'), h('span', { 'aria-hidden': 'true' }, '/'), h('span.last', unitName(s, scene.unit)));
+      h('button', { type: 'button', onclick: () => setView('board') }, 'Scenes'), h('span', { 'aria-hidden': 'true' }, '/'), h('span.last', unitName(s, scene.unit)));
     const detailsChevron = h('button.m-details-cv', { type: 'button', 'aria-label': 'Details', 'aria-expanded': String(!state.hideDetails), title: state.hideDetails ? 'Show Details' : 'Hide Details',
       onclick: () => { state.hideDetails = !state.hideDetails; renderScene(); } }, icon('chevron'));
     const head = h('div.m-head', h('h3.m-title', scene.title));
@@ -644,9 +644,9 @@
   const formTabs = [...document.querySelectorAll('[data-form]')];
   const note = $('#preview-note'), credits = $('#sample-credits');
   const CAPTIONS = {
-    novel: ['Try it. Open a scene, the Board or the Manuscript.',
+    novel: ['Try it. Open a scene, the Scenes page or the Manuscript.',
       'The story is Oscar Wilde’s <em>The Canterville Ghost</em>, from <a href="https://www.gutenberg.org/ebooks/14522">Project Gutenberg</a>. Scene titles, synopses and comments were added for this sample.'],
-    play: ['Try it. Open a scene, the Board or the Script.',
+    play: ['Try it. Open a scene, the Scenes page or the Script.',
       'The play is Oscar Wilde’s <em>The Importance of Being Earnest</em>, from <a href="https://www.gutenberg.org/ebooks/844">Project Gutenberg</a>. Scene titles, synopses and comments were added for this sample.'],
   };
   const views = { scene: sceneView, board: boardView, book: bookView };
